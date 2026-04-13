@@ -48,7 +48,7 @@ def chat(question, history):
 demo = gr.ChatInterface(
     fn=chat,
     title="World War Q&A",
-    description="Ask anything about the World War, I remember previous questions 😁"
+    description="Ask anything about the World War, I remember previous questions 😁",
     type="messages"
 )
 demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
