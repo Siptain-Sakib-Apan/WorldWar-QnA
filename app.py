@@ -38,7 +38,7 @@ client = InferenceClient(
 def chat(question, history):
     messages = [{"role": "system", "content":"Answer using only the context. If unsure, say I don't know"}]
     for msg in history:
-        messages.append({"role: msg["role"], "content": msg["content"]})
+        messages.append({"role": msg["role"], "content": msg["content"]})
     relevant_chunks = search(question, chunks, chunk_embeddings,top_k=3)
     context ="\n\n".join(relevant_chunks)
     messages.append({"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"})
