@@ -7,7 +7,7 @@ import gradio as gr
 
 with  open("World_war.txt", "r", encoding="utf-8") as f:
     text = f.read()
-chunks = [p.strip() for p in text.split("\n\n") p.strip()]
+chunks = [p.strip() for p in text.split("\n\n") if p.strip()]
 
 
 embedder = pipeline("feature-extraction", model="sentence-transformers/all-MiniLM-L6-v2")
