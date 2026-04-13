@@ -39,8 +39,11 @@ def chat(question, history):
     messages = [{"role": "system", "content": "Answer using only the context. If unsure, say I don't know"}]
 
     for turn in history:
-        messages.append({"role": "user", "content": turn[0]})
-        messages.append({"role": "assistant", "content": turn[1]})
+        if isinstance(turn, dict):
+            messages.append({"role": turn["role"], "content": turn["content"]})
+        else:
+            messages.append({"role": "user", "content": turn[0]})
+            messages.append({"role": "assistant", "content": turn[1]})
 
     relevant_chunks = search(question, chunks, chunk_embeddings, top_k=3)
     context = "\n\n".join(relevant_chunks)
