@@ -37,9 +37,8 @@ client = InferenceClient(
 
 def chat(question, history):
     messages = [{"role": "system", "content":"Answer using only the context. If unsure, say I don't know"}]
-    for user_msg, assistant_msg in history:
-        messages.append({"role":"user", "content":user_msg})
-        messages.append({"role": "assistant","content":assistant_msg})
+    for msg in history:
+        messages.append({"role: msg["role"], "content": msg["content"]})
     relevant_chunks = search(question, chunks, chunk_embeddings,top_k=3)
     context ="\n\n".join(relevant_chunks)
     messages.append({"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"})
@@ -50,5 +49,6 @@ demo = gr.ChatInterface(
     fn=chat,
     title="World War Q&A",
     description="Ask anything about the World War, I remember previous questions 😁"
+    type="messages"
 )
 demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
