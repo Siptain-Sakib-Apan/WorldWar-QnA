@@ -1,5 +1,6 @@
 transformers
 sentence-transformers
 torch
-gradio
+gradio>=4.44.0
 huggingface_hub
+
