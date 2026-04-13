@@ -1,4 +1,4 @@
-from os
+import os
 from transformers import pipeline
 from huggingface_hub import InferenceClient
 import torch
