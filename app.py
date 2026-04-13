@@ -24,7 +24,7 @@ chunk_embeddings = [get_embedding(chunk) for chunk in chunks]
 def search(question,chunks,chunk_embeddings,top_k=3):
     question_embedding = get_embedding(question)
     similarities=[
-        F.cosine_similarity(question_embeddings.unsqueeze(0), chunk_emb.unsqueeze(0)).item()
+        F.cosine_similarity(question_embedding.unsqueeze(0), chunk_emb.unsqueeze(0)).item()
         for chunk_emb in chunk_embeddings
     ]
     top_indices = sorted(range(len(similarities)), key = lambda i: similarities[i],reverse=True)[:top_k]
